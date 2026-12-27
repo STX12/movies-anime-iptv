@@ -13,6 +13,7 @@ import json
 import pathlib
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -72,6 +73,20 @@ def portal_urls() -> dict[int, str]:
     except Exception as exc:
         log(f"[portal] refresh failed: {exc}")
         return {}
+
+_RATE_LOCK = threading.Lock()
+_RATE_NEXT: dict[str, float] = {}
+
+
+def throttle(url: str) -> None:
+    host = urllib.parse.urlparse(url).netloc
+    if host == "138.201.201.47":
+        with _RATE_LOCK:
+            wait = _RATE_NEXT.get(host, 0.0) - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            _RATE_NEXT[host] = time.monotonic() + 6.0
+
 
 UA = "VLC/3.0.20 LibVLC/3.0.20"
 TIMEOUT = 10
@@ -192,16 +207,17 @@ def fetch_stream(
 def verify_stream(url: str, opts: list[str] | None = None) -> tuple[bool, str]:
     """Check that a URL serves usable HLS/MPEG-TS media, not just HTTP 200."""
     last_detail = ""
-    for attempt in (1, 2):
+    for attempt in (1, 2, 3):
         if is_bad_url(url):
             return False, "blocked source"
+        throttle(url)
         code, ctype, base, data = fetch_stream(url, opts, max_bytes=150_000)
         if is_bad_url(base):
             return False, "redirected to blocked page"
         if code not in (200, 206):
             last_detail = f"http={code}"
-            if code in (0, 429, 500, 502, 503, 504) and attempt == 1:
-                time.sleep(1.0)
+            if code in (0, 429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(2.0 * attempt)
                 continue
             return False, last_detail
         if not data:
@@ -271,38 +287,48 @@ def verify_stream(url: str, opts: list[str] | None = None) -> tuple[bool, str]:
                         result = (False, f"encrypted key failed http={kcode}")
                         break
 
-            segment = None
-            for line in lines:
-                s = line.strip()
-                if s and not s.startswith("#"):
-                    segment = s
-                    break
-            if not segment:
+            segments = [ln.strip() for ln in lines if ln.strip() and not ln.strip().startswith("#")]
+            if not segments:
                 result = (False, "segment missing")
                 break
-            segment_url = urllib.parse.urljoin(current_base, segment)
-            scode, sctype, _, sdata = fetch_stream(
-                segment_url, opts, max_bytes=4096, range_bytes=4096
-            )
-            if scode == 416:
-                scode, sctype, _, sdata = fetch_stream(segment_url, opts, max_bytes=4096)
-            if scode not in (200, 206):
-                retryable = scode == 0 or scode >= 500 or scode == 429
-                result = (False, f"segment http={scode}")
-                break
-            if len(sdata) < 188:
-                retryable = True
-                result = (False, f"segment too short ({len(sdata)}B)")
-                break
-            head = sdata[:256].lower()
-            if sdata.lstrip()[:1] == b"<" or b"<html" in head or b"<body" in head:
-                result = (False, "segment is HTML")
-                break
-            if sdata[:1] == b"\x47" or len(sdata) >= 1024:
-                result = (True, f"ok ({len(sdata)}B segment)")
-            else:
-                retryable = True
-                result = (False, f"segment invalid ({len(sdata)}B)")
+            picks = [segments[0], segments[-1]]
+            if len(segments) > 2:
+                picks.insert(1, segments[len(segments) // 2])
+            seen_segments: set[str] = set()
+            seg_ok = False
+            seg_detail = "segment failed"
+            seg_retryable = False
+            for segment in picks:
+                if segment in seen_segments:
+                    continue
+                seen_segments.add(segment)
+                segment_url = urllib.parse.urljoin(current_base, segment)
+                scode, sctype, _, sdata = fetch_stream(
+                    segment_url, opts, max_bytes=4096, range_bytes=4096
+                )
+                if scode == 416:
+                    scode, sctype, _, sdata = fetch_stream(segment_url, opts, max_bytes=4096)
+                if scode not in (200, 206):
+                    seg_detail = f"segment http={scode}"
+                    seg_retryable = scode == 0 or scode >= 500 or scode == 429
+                    continue
+                if len(sdata) < 188:
+                    seg_detail = f"segment too short ({len(sdata)}B)"
+                    seg_retryable = True
+                    continue
+                head = sdata[:256].lower()
+                if sdata.lstrip()[:1] == b"<" or b"<html" in head or b"<body" in head:
+                    seg_detail = "segment is HTML"
+                    seg_retryable = False
+                    continue
+                if sdata[:1] == b"\x47" or len(sdata) >= 1024:
+                    seg_ok = True
+                    seg_detail = f"ok ({len(sdata)}B segment)"
+                    break
+                seg_detail = f"segment invalid ({len(sdata)}B)"
+                seg_retryable = True
+            retryable = seg_retryable
+            result = (seg_ok, seg_detail)
             break
 
         if result is None:
@@ -311,8 +337,8 @@ def verify_stream(url: str, opts: list[str] | None = None) -> tuple[bool, str]:
         last_detail = detail
         if ok:
             return True, detail
-        if retryable and attempt == 1:
-            time.sleep(1.0)
+        if retryable and attempt < 3:
+            time.sleep(2.0 * attempt)
             continue
         return False, detail
 

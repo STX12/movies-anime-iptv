@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/STX12/movies-anime-iptv/main/Filmy-i-Anime.m3u
 
 ## Что внутри
 
-32 русскоязычных канала в группах:
+36 русскоязычных каналов в группах:
 
 - **RU • Кино и премьеры** — TV1000 Русское HD, TV1000 Русское Кино, TV1000 Action HD,
   TV1000 Megahit HD, TV1000 Premium HD, Kinohit, Kinopremiera HD, Dom Kino, Dom Kino Premium HD,
@@ -30,6 +30,8 @@ https://raw.githubusercontent.com/STX12/movies-anime-iptv/main/Filmy-i-Anime.m3u
   FOX HD, FOX Life, Kinoseriya HD, Sarafan
 - **RU • Аниме и мультфильмы** — 2x2, Наше Аниме, Ретро Аниме, ANTENNA Anime,
   КАДР Аниме, Nickelodeon, Мульт
+- **UA • Кино на русском** — украинские каналы Viasat Kino, Viasat Kino Action,
+  Viasat Kino Comedy, Viasat Kino World (основная аудиодорожка — русская)
 
 ## Как это работает
 

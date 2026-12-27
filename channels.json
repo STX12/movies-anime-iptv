@@ -413,6 +413,74 @@
       "urls": [
         "http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031891&extension=ts&play_token=hxSgWAdlxW"
       ]
+    },
+    {
+      "title": "Viasat Kino",
+      "group": "UA • Кино на русском",
+      "tvg_id": "ViasatKino.ua",
+      "logo": "",
+      "match": [
+        "^viasat kino$|^viasat kino ua$|^tv1000 east$"
+      ],
+      "urls": [
+        "http://138.201.201.47/playlist.php?id=viasat_kino"
+      ],
+      "opts": {
+        "http://138.201.201.47/playlist.php?id=viasat_kino": [
+          "http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+        ]
+      }
+    },
+    {
+      "title": "Viasat Kino Action",
+      "group": "UA • Кино на русском",
+      "tvg_id": "ViasatKinoAction.ua",
+      "logo": "",
+      "match": [
+        "^viasat kino action$|^tv1000 action east$"
+      ],
+      "urls": [
+        "http://138.201.201.47/playlist.php?id=viasat_action"
+      ],
+      "opts": {
+        "http://138.201.201.47/playlist.php?id=viasat_action": [
+          "http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+        ]
+      }
+    },
+    {
+      "title": "Viasat Kino Comedy",
+      "group": "UA • Кино на русском",
+      "tvg_id": "ViasatKinoComedy.ua",
+      "logo": "",
+      "match": [
+        "^viasat kino comedy$|^vip comedy east$"
+      ],
+      "urls": [
+        "http://138.201.201.47/playlist.php?id=viasat_comedy"
+      ],
+      "opts": {
+        "http://138.201.201.47/playlist.php?id=viasat_comedy": [
+          "http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+        ]
+      }
+    },
+    {
+      "title": "Viasat Kino World",
+      "group": "UA • Кино на русском",
+      "tvg_id": "ViasatKinoWorld.ua",
+      "logo": "",
+      "match": [
+        "^viasat kino world$|^tv1000 world kino$"
+      ],
+      "urls": [
+        "http://138.201.201.47/playlist.php?id=viasat_world"
+      ],
+      "opts": {
+        "http://138.201.201.47/playlist.php?id=viasat_world": [
+          "http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+        ]
+      }
     }
   ]
 }
