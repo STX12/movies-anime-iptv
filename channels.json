@@ -429,7 +429,8 @@
         "http://138.201.201.47/playlist.php?id=viasat_kino": [
           "http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
         ]
-      }
+      },
+      "viasat_id": "viasat_kino"
     },
     {
       "title": "Viasat Kino Action",
@@ -446,7 +447,8 @@
         "http://138.201.201.47/playlist.php?id=viasat_action": [
           "http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
         ]
-      }
+      },
+      "viasat_id": "viasat_action"
     },
     {
       "title": "Viasat Kino Comedy",
@@ -463,7 +465,8 @@
         "http://138.201.201.47/playlist.php?id=viasat_comedy": [
           "http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
         ]
-      }
+      },
+      "viasat_id": "viasat_comedy"
     },
     {
       "title": "Viasat Kino World",
@@ -480,7 +483,8 @@
         "http://138.201.201.47/playlist.php?id=viasat_world": [
           "http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
         ]
-      }
+      },
+      "viasat_id": "viasat_world"
     }
   ]
 }

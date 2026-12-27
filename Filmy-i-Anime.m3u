@@ -63,9 +63,15 @@ https://live.antenna-tv.com/kadr-anime/index.m3u8
 http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031916&extension=ts&play_token=39QyX1bjtK
 #EXTINF:-1 tvg-id="Moolt.ru" tvg-logo="https://cover.mauve-cdn.net/LIVE/LOGOS/T1_ab4c9d3762f4bc34.png" group-title="RU • Аниме и мультфильмы",Мульт
 http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031891&extension=ts&play_token=hxSgWAdlxW
+#EXTINF:-1 tvg-id="ViasatKino.ua" group-title="UA • Кино на русском",Viasat Kino
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+https://uk.ukrainske.tv/viasat_kino/index.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0Ijoid2ViIiwidWlkIjoxMDIwNTU1LCJzdWJzY3JpcHRpb24iOlsiRlJFRSIsIk1BWCIsIlZPRCJdLCJpYXQiOjE3OTgzMzM4MjIsImV4cCI6MTc5ODQyMDIyMiwiZGV2aWNlIjp7ImlkIjoiZTYyNzQ5NTctZjgwMi00NmIyLWE2YjUtN2QxNmM4NmViMDcxIn0sInRva2VuX3V1aWQiOiI2YjMwNjU3ZTFjYmVjIn0.OSV9GMTv02pfo1n2eHWPCsucbPtM1a7HeerqRgCO9JQ
 #EXTINF:-1 tvg-id="ViasatKinoAction.ua" group-title="UA • Кино на русском",Viasat Kino Action
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
-http://138.201.201.47/playlist.php?id=viasat_action
+https://uk.ukrainske.tv/viasat_action/index.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0Ijoid2ViIiwidWlkIjoxMDIwNTU1LCJzdWJzY3JpcHRpb24iOlsiRlJFRSIsIk1BWCIsIlZPRCJdLCJpYXQiOjE3OTgzMzM4MjIsImV4cCI6MTc5ODQyMDIyMiwiZGV2aWNlIjp7ImlkIjoiZTYyNzQ5NTctZjgwMi00NmIyLWE2YjUtN2QxNmM4NmViMDcxIn0sInRva2VuX3V1aWQiOiI2YjMwNjU3ZTFjYmVjIn0.OSV9GMTv02pfo1n2eHWPCsucbPtM1a7HeerqRgCO9JQ
 #EXTINF:-1 tvg-id="ViasatKinoComedy.ua" group-title="UA • Кино на русском",Viasat Kino Comedy
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
-http://138.201.201.47/playlist.php?id=viasat_comedy
+https://uk.ukrainske.tv/viasat_comedy/index.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0Ijoid2ViIiwidWlkIjoxMDIwNTU1LCJzdWJzY3JpcHRpb24iOlsiRlJFRSIsIk1BWCIsIlZPRCJdLCJpYXQiOjE3OTgzMzM4MjIsImV4cCI6MTc5ODQyMDIyMiwiZGV2aWNlIjp7ImlkIjoiZTYyNzQ5NTctZjgwMi00NmIyLWE2YjUtN2QxNmM4NmViMDcxIn0sInRva2VuX3V1aWQiOiI2YjMwNjU3ZTFjYmVjIn0.OSV9GMTv02pfo1n2eHWPCsucbPtM1a7HeerqRgCO9JQ
+#EXTINF:-1 tvg-id="ViasatKinoWorld.ua" group-title="UA • Кино на русском",Viasat Kino World
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+https://uk.ukrainske.tv/viasat_world/index.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0Ijoid2ViIiwidWlkIjoxMDIwNTU1LCJzdWJzY3JpcHRpb24iOlsiRlJFRSIsIk1BWCIsIlZPRCJdLCJpYXQiOjE3OTgzMzM4MjIsImV4cCI6MTc5ODQyMDIyMiwiZGV2aWNlIjp7ImlkIjoiZTYyNzQ5NTctZjgwMi00NmIyLWE2YjUtN2QxNmM4NmViMDcxIn0sInRva2VuX3V1aWQiOiI2YjMwNjU3ZTFjYmVjIn0.OSV9GMTv02pfo1n2eHWPCsucbPtM1a7HeerqRgCO9JQ

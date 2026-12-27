@@ -31,7 +31,9 @@ https://raw.githubusercontent.com/STX12/movies-anime-iptv/main/Filmy-i-Anime.m3u
 - **RU • Аниме и мультфильмы** — 2x2, Наше Аниме, Ретро Аниме, ANTENNA Anime,
   КАДР Аниме, Nickelodeon, Мульт
 - **UA • Кино на русском** — украинские каналы Viasat Kino, Viasat Kino Action,
-  Viasat Kino Comedy, Viasat Kino World (основная аудиодорожка — русская)
+  Viasat Kino Comedy, Viasat Kino World (основная аудиодорожка — русская). Токены HLS
+  обновляются при каждой сборке плейлиста и действуют 24 часа; если источник токенов
+  временно отвечает 429, сборка использует ещё действующий токен из прошлого плейлиста.
 
 ## Как это работает
 

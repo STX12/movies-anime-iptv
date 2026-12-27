@@ -7,9 +7,11 @@ and writes only the currently working channels.
 """
 from __future__ import annotations
 
+import base64
 import concurrent.futures
 import gzip
 import json
+import os
 import pathlib
 import re
 import sys
@@ -92,6 +94,75 @@ UA = "VLC/3.0.20 LibVLC/3.0.20"
 TIMEOUT = 10
 MAX_SOURCE_BYTES = 8_000_000
 MAX_CANDIDATES = 12
+
+VIASAT_HOST = "138.201.201.47"
+VIASAT_STREAM_URL = "https://uk.ukrainske.tv/{slug}/index.m3u8?token={token}"
+VIASAT_REFERER = "http://138.201.201.47/"
+VIASAT_BROWSER_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+)
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def viasat_stream_url(slug: str, token: str) -> str:
+    return VIASAT_STREAM_URL.format(slug=slug, token=urllib.parse.quote(token, safe="._-"))
+
+
+def jwt_expiry(token: str) -> float:
+    """Return the JWT exp claim as a unix timestamp (0 if unparseable)."""
+    try:
+        payload = token.split(".")[1]
+        payload += "=" * (-len(payload) % 4)
+        data = json.loads(base64.urlsafe_b64decode(payload).decode("utf-8", "replace"))
+        return float(data.get("exp") or 0)
+    except Exception:
+        return 0.0
+
+
+def resolve_viasat_token(sources: list[tuple[str, list[str]]]) -> str | None:
+    """Fetch one reusable HLS token for all Viasat Kino UA channels.
+
+    The playlist.php proxy occasionally rate-limits token generation (HTTP 500
+    wrapping an upstream 429). A single token is valid for all four channels
+    and ~24h, so we only ask for one fresh token per build. When refresh
+    fails, the previous playlist's tokenized URLs remain valid candidates.
+    """
+    env = os.environ.get("VIASAT_TOKEN", "").strip()
+    if env and jwt_expiry(env) > time.time() + 300:
+        return env
+    if not sources:
+        return None
+    opener = urllib.request.build_opener(_NoRedirect)
+    for attempt in (1, 2):
+        url, opts = sources[0]
+        headers = {
+            "User-Agent": VIASAT_BROWSER_UA,
+            "Referer": VIASAT_REFERER,
+            "Accept": "*/*",
+        }
+        for opt in opts:
+            if opt.lower().startswith("http-user-agent="):
+                headers["User-Agent"] = opt.split("=", 1)[1]
+        throttle(url)
+        try:
+            opener.open(urllib.request.Request(url, headers=headers), timeout=15).close()
+        except urllib.error.HTTPError as exc:
+            location = exc.headers.get("Location", "") if exc.headers else ""
+            match = re.search(r"[?&]token=([^&\s]+)", location)
+            if match:
+                token = urllib.parse.unquote(match.group(1))
+                if jwt_expiry(token) > time.time() + 300:
+                    return token
+        except Exception:
+            pass
+        if attempt == 1:
+            time.sleep(8)
+    return None
 
 SOURCES = [
     ("iptv-org: Russia streams", "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/ru.m3u"),
@@ -351,6 +422,22 @@ def main() -> int:
         c["_regex"] = [re.compile(p, re.IGNORECASE) for p in c.get("match", [])]
         c["_clean_title"] = clean_title(c["title"])
 
+    viasat_sources: list[tuple[str, list[str]]] = []
+    for c in catalog:
+        if not c.get("viasat_id"):
+            continue
+        opts = c.get("opts", {})
+        for url in c.get("urls", []):
+            if VIASAT_HOST in url:
+                viasat_sources.append((url, opts.get(url, [])))
+                break
+    viasat_token = resolve_viasat_token(viasat_sources)
+    if viasat_token:
+        expires = datetime.fromtimestamp(jwt_expiry(viasat_token), timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+        log(f"[viasat] fresh token acquired (valid until {expires})")
+    else:
+        log("[viasat] token refresh unavailable; using previous playlist token if still valid")
+
     source_entries: list[tuple[str, list[dict]]] = []
     previous_text = OUT_PATH.read_text(encoding="utf-8") if OUT_PATH.exists() else ""
     if previous_text.strip():
@@ -391,7 +478,21 @@ def main() -> int:
 
         # 1. Explicit curated URLs from channels.json (checked first).
         explicit_opts = c.get("opts", {})
+        slug = c.get("viasat_id")
+        if slug and viasat_token:
+            source_url = next((u for u in c.get("urls", []) if VIASAT_HOST in u), "")
+            add_candidate(
+                make_candidate(
+                    viasat_stream_url(slug, viasat_token),
+                    explicit_opts.get(source_url, []),
+                    {"tvg-id": c.get("tvg_id", ""), "tvg-logo": c.get("logo", "")},
+                )
+            )
         for url in c.get("urls", []):
+            # Viasat playlist.php URLs are only token sources (flaky redirect);
+            # the playlist itself carries direct tokenized HLS URLs.
+            if slug:
+                continue
             if not is_bad_url(url):
                 add_candidate(
                     make_candidate(
