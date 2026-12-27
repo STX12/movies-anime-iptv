@@ -596,8 +596,10 @@ def main() -> int:
             parts.append(f'group-title="{e["group"]}"')
         lines.append("#EXTINF:" + " ".join(parts) + f',{e["title"]}')
         opts = list(e["opts"])
-        if not any(o.lower().startswith("http-reconnect=") for o in opts):
-            opts.append("http-reconnect=true")
+        for extra in ("http-reconnect=true", "input-repeat=65535"):
+            key = extra.split("=", 1)[0].lower() + "="
+            if not any(o.lower().startswith(key) for o in opts):
+                opts.append(extra)
         for opt in opts:
             lines.append("#EXTVLCOPT:" + opt)
         lines.append(e["url"])
