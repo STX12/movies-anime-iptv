@@ -122,13 +122,18 @@ https://live.antenna-tv.com/kadr-anime/index.m3u8
 #EXTINF:-1 tvg-id="Nickelodeon.ru" tvg-logo="https://cover.mauve-cdn.net/LIVE/LOGOS/T1_bc46218afd5e3afb.png" group-title="RU • Аниме и мультфильмы",Nickelodeon
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
-https://jmp2.uk/plu-5ca673e0d0bd6c2689c94ce3.m3u8
+http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031916&extension=ts&play_token=39QyX1bjtK
 #EXTINF:-1 tvg-id="Moolt.ru" tvg-logo="https://cover.mauve-cdn.net/LIVE/LOGOS/T1_ab4c9d3762f4bc34.png" group-title="RU • Аниме и мультфильмы",Мульт
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
 http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031891&extension=ts&play_token=hxSgWAdlxW
-#EXTINF:-1 tvg-id="ViasatKinoWorld.ua" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/5/56/Viasat_Kino_World_2025.svg/revision/latest?cb=20250506211132" group-title="UA • Кино на русском",Viasat Kino World
+#EXTINF:-1 tvg-id="ViasatKinoAction.ua" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/a/a9/Viasat_Kino_Action_2025.svg/revision/latest?cb=20250506212526" group-title="UA • Кино на русском",Viasat Kino Action
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
-http://138.201.201.47/playlist.php?id=viasat_world
+http://138.201.201.47/playlist.php?id=viasat_action
+#EXTINF:-1 tvg-id="ViasatKinoComedy.ua" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/7/73/Viasat_Kino_Comedy_2025.svg/revision/latest?cb=20250506212506" group-title="UA • Кино на русском",Viasat Kino Comedy
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+#EXTVLCOPT:http-reconnect=true
+#EXTVLCOPT:input-repeat=65535
+http://138.201.201.47/playlist.php?id=viasat_comedy
