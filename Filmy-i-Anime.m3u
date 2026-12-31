@@ -111,6 +111,14 @@ https://bl.rutube.ru/livestream/ec5267347fa50d03edba227906eba679/index.m3u8?s=Dq
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
 https://bl.rutube.ru/livestream/5cc3ad508ccf825b275c2815ba05d2f7/index.m3u8?s=yDFQpHfM6TUJZujmv5mu8g&e=2095679017
+#EXTINF:-1 tvg-id="AntennaAnime.ru" tvg-logo="https://ngrch.github.io/iptv/logos/antenna-anime.png" group-title="RU • Аниме и мультфильмы",ANTENNA Anime
+#EXTVLCOPT:http-reconnect=true
+#EXTVLCOPT:input-repeat=65535
+https://live.antenna-tv.com/anime/index.m3u8
+#EXTINF:-1 tvg-id="KadrAnime.ru" tvg-logo="https://ngrch.github.io/iptv/logos/antenna-kadr-anime.png" group-title="RU • Аниме и мультфильмы",КАДР Аниме
+#EXTVLCOPT:http-reconnect=true
+#EXTVLCOPT:input-repeat=65535
+https://live.antenna-tv.com/kadr-anime/index.m3u8
 #EXTINF:-1 tvg-id="Nickelodeon.ru" tvg-logo="https://cover.mauve-cdn.net/LIVE/LOGOS/T1_bc46218afd5e3afb.png" group-title="RU • Аниме и мультфильмы",Nickelodeon
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
@@ -119,3 +127,8 @@ http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031916&ext
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
 http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031891&extension=ts&play_token=hxSgWAdlxW
+#EXTINF:-1 tvg-id="ViasatKinoComedy.ua" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/7/73/Viasat_Kino_Comedy_2025.svg/revision/latest?cb=20250506212506" group-title="UA • Кино на русском",Viasat Kino Comedy
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+#EXTVLCOPT:http-reconnect=true
+#EXTVLCOPT:input-repeat=65535
+http://138.201.201.47/playlist.php?id=viasat_comedy
