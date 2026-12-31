@@ -31,10 +31,6 @@ http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031920&ext
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
 http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031896&extension=ts&play_token=QrJh6HJ2m0
-#EXTINF:-1 tvg-id="DomKinoPremium.ru" tvg-logo="https://cover.mauve-cdn.net/LIVE/LOGOS/T1_796196cb8dd032c7.png" group-title="RU • Кино и премьеры",Dom Kino Premium HD
-#EXTVLCOPT:http-reconnect=true
-#EXTVLCOPT:input-repeat=65535
-http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031919&extension=ts&play_token=O8qVfwbkgS
 #EXTINF:-1 tvg-id="EvroKino.ru" tvg-logo="https://cover.mauve-cdn.net/LIVE/LOGOS/T1_dad408baac03b332.png" group-title="RU • Кино и премьеры",Evro Kino
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
@@ -127,8 +123,23 @@ http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031916&ext
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
 http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031891&extension=ts&play_token=hxSgWAdlxW
-#EXTINF:-1 tvg-id="ViasatKinoComedy.ua" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/7/73/Viasat_Kino_Comedy_2025.svg/revision/latest?cb=20250506212506" group-title="UA • Кино на русском",Viasat Kino Comedy
+#EXTINF:-1 tvg-id="ViasatKino.ua" group-title="UA • Кино на русском",Viasat Kino
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
-http://138.201.201.47/playlist.php?id=viasat_comedy
+https://uk.ukrainske.tv/viasat_kino/index.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0Ijoid2ViIiwidWlkIjoxMDIwNTU1LCJzdWJzY3JpcHRpb24iOlsiRlJFRSIsIk1BWCIsIlZPRCJdLCJpYXQiOjE3OTg3NDY4NDIsImV4cCI6MTc5ODgzMzI0MiwiZGV2aWNlIjp7ImlkIjoiZTYyNzQ5NTctZjgwMi00NmIyLWE2YjUtN2QxNmM4NmViMDcxIn0sInRva2VuX3V1aWQiOiI2YjM2YjJkYTlkMzhjIn0.6ODXjh4v2uv-8IRjtlt7R1Ymp1vyODqXNA5xr8dccvQ
+#EXTINF:-1 tvg-id="ViasatKinoAction.ua" group-title="UA • Кино на русском",Viasat Kino Action
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+#EXTVLCOPT:http-reconnect=true
+#EXTVLCOPT:input-repeat=65535
+https://uk.ukrainske.tv/viasat_action/index.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0Ijoid2ViIiwidWlkIjoxMDIwNTU1LCJzdWJzY3JpcHRpb24iOlsiRlJFRSIsIk1BWCIsIlZPRCJdLCJpYXQiOjE3OTg3NDY4NDIsImV4cCI6MTc5ODgzMzI0MiwiZGV2aWNlIjp7ImlkIjoiZTYyNzQ5NTctZjgwMi00NmIyLWE2YjUtN2QxNmM4NmViMDcxIn0sInRva2VuX3V1aWQiOiI2YjM2YjJkYTlkMzhjIn0.6ODXjh4v2uv-8IRjtlt7R1Ymp1vyODqXNA5xr8dccvQ
+#EXTINF:-1 tvg-id="ViasatKinoComedy.ua" group-title="UA • Кино на русском",Viasat Kino Comedy
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+#EXTVLCOPT:http-reconnect=true
+#EXTVLCOPT:input-repeat=65535
+https://uk.ukrainske.tv/viasat_comedy/index.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0Ijoid2ViIiwidWlkIjoxMDIwNTU1LCJzdWJzY3JpcHRpb24iOlsiRlJFRSIsIk1BWCIsIlZPRCJdLCJpYXQiOjE3OTg3NDY4NDIsImV4cCI6MTc5ODgzMzI0MiwiZGV2aWNlIjp7ImlkIjoiZTYyNzQ5NTctZjgwMi00NmIyLWE2YjUtN2QxNmM4NmViMDcxIn0sInRva2VuX3V1aWQiOiI2YjM2YjJkYTlkMzhjIn0.6ODXjh4v2uv-8IRjtlt7R1Ymp1vyODqXNA5xr8dccvQ
+#EXTINF:-1 tvg-id="ViasatKinoWorld.ua" group-title="UA • Кино на русском",Viasat Kino World
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+#EXTVLCOPT:http-reconnect=true
+#EXTVLCOPT:input-repeat=65535
+https://uk.ukrainske.tv/viasat_world/index.m3u8?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0Ijoid2ViIiwidWlkIjoxMDIwNTU1LCJzdWJzY3JpcHRpb24iOlsiRlJFRSIsIk1BWCIsIlZPRCJdLCJpYXQiOjE3OTg3NDY4NDIsImV4cCI6MTc5ODgzMzI0MiwiZGV2aWNlIjp7ImlkIjoiZTYyNzQ5NTctZjgwMi00NmIyLWE2YjUtN2QxNmM4NmViMDcxIn0sInRva2VuX3V1aWQiOiI2YjM2YjJkYTlkMzhjIn0.6ODXjh4v2uv-8IRjtlt7R1Ymp1vyODqXNA5xr8dccvQ
