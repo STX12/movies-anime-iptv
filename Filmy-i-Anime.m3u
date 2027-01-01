@@ -31,6 +31,10 @@ http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031920&ext
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
 http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031896&extension=ts&play_token=QrJh6HJ2m0
+#EXTINF:-1 tvg-id="DomKinoPremium.ru" tvg-logo="https://cover.mauve-cdn.net/LIVE/LOGOS/T1_796196cb8dd032c7.png" group-title="RU • Кино и премьеры",Dom Kino Premium HD
+#EXTVLCOPT:http-reconnect=true
+#EXTVLCOPT:input-repeat=65535
+http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031919&extension=ts&play_token=O8qVfwbkgS
 #EXTINF:-1 tvg-id="EvroKino.ru" tvg-logo="https://cover.mauve-cdn.net/LIVE/LOGOS/T1_dad408baac03b332.png" group-title="RU • Кино и премьеры",Evro Kino
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
@@ -118,7 +122,7 @@ https://live.antenna-tv.com/kadr-anime/index.m3u8
 #EXTINF:-1 tvg-id="Nickelodeon.ru" tvg-logo="https://cover.mauve-cdn.net/LIVE/LOGOS/T1_bc46218afd5e3afb.png" group-title="RU • Аниме и мультфильмы",Nickelodeon
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
-http://me.mdmfista.com:80/play/live.php?mac=00:1B:79:F0:AA:B5&stream=1031916&extension=ts&play_token=39QyX1bjtK
+https://jmp2.uk/plu-5ca673e0d0bd6c2689c94ce3.m3u8
 #EXTINF:-1 tvg-id="Moolt.ru" tvg-logo="https://cover.mauve-cdn.net/LIVE/LOGOS/T1_ab4c9d3762f4bc34.png" group-title="RU • Аниме и мультфильмы",Мульт
 #EXTVLCOPT:http-reconnect=true
 #EXTVLCOPT:input-repeat=65535
